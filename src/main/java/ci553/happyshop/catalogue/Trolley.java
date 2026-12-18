@@ -62,7 +62,7 @@ public class Trolley {
 
     public void addProduct(Product product) {
 
-        //Creates a loop through the products that are in the trolley already
+        //Creates a loop through the products that are in the trolley already.
         for (int i = 0; i < products.size(); i++) {
 
             Product existingProduct = products.get(i);
