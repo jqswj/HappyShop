@@ -47,19 +47,15 @@ public class CustomerModel {
 
     //SELECT productID, description, image, unitPrice,inStock quantity
     void search() {
-
         String query = cusView.tfSearch.getText().trim();
 
         if (!query.isEmpty()) {
-
             ArrayList<Product> results = databaseRW.searchProducts(query);
 
             if (!results.isEmpty()) {
-
                 searchResult = results.get(0);
 
                 if (searchResult.getStockQuantity() > 0) {
-
                     double unitPrice = searchResult.getUnitPrice();
                     String description = searchResult.getProductDescription();
                     int stock = searchResult.getStockQuantity();
@@ -72,19 +68,21 @@ public class CustomerModel {
                             ? String.format("\n%d units left.", stock) : "";
 
                     searchResultProductText = baseInfo + quantityInfo;
-                } else {
+                    System.out.println(searchResultProductText);
+                }
+                else {
                     searchResult = null;
                     searchResultProductText = "This product is out of stock.";
                 }
-
             } else {
                 searchResult = null;
-                searchResultProductText = "No products found for: " + query;
+                searchResultProductText = "No Product was found using " + query;
+                System.out.println("No Product was found using " + query);
             }
-
         } else {
             searchResult = null;
-            searchResultProductText = "Please enter a product ID or keyword.";
+            searchResultProductText = "Please type product ID or keyword.";
+            System.out.println("Please type ProductID.");
         }
 
         updateView();
