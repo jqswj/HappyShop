@@ -46,30 +46,47 @@ public class CustomerModel {
     }
 
     //SELECT productID, description, image, unitPrice,inStock quantity
-    void search(){
-        String productId = cusView.tfId.getText().trim();
-        if(!productId.isEmpty()){
-            searchResult = databaseRW.searchProductById(productId); //search database
-            if(searchResult != null && searchResult.getStockQuantity()>0){
-                double unitPrice = searchResult.getUnitPrice();
-                String description = searchResult.getProductDescription();
-                int stock = searchResult.getStockQuantity();
+    void search() {
 
-                String baseInfo = String.format("Product_Id: %s\n%s,\nPrice: £%.2f", productId, description, unitPrice);
-                String quantityInfo = stock < 100 ? String.format("\n%d units left.", stock) : "";
-                searchResultProductText = baseInfo + quantityInfo;
-                System.out.println(searchResultProductText);
+        String query = cusView.tfSearch.getText().trim();
+
+        if (!query.isEmpty()) {
+
+            ArrayList<Product> results = databaseRW.searchProducts(query);
+
+            if (!results.isEmpty()) {
+
+                searchResult = results.get(0);
+
+                if (searchResult.getStockQuantity() > 0) {
+
+                    double unitPrice = searchResult.getUnitPrice();
+                    String description = searchResult.getProductDescription();
+                    int stock = searchResult.getStockQuantity();
+
+                    String baseInfo = String.format(
+                            "Product_Id: %s\n%s,\nPrice: £%.2f",
+                            searchResult.getProductId(), description, unitPrice);
+
+                    String quantityInfo = stock < 100
+                            ? String.format("\n%d units left.", stock) : "";
+
+                    searchResultProductText = baseInfo + quantityInfo;
+                } else {
+                    searchResult = null;
+                    searchResultProductText = "This product is out of stock.";
+                }
+
+            } else {
+                searchResult = null;
+                searchResultProductText = "No products found for: " + query;
             }
-            else{
-                searchResult =null;
-                searchResultProductText = "No Product was found with ID " + productId;
-                System.out.println("No Product was found with ID " + productId);
-            }
-        }else{
-            searchResult =null;
-            searchResultProductText = "Please type ProductID";
-            System.out.println("Please type ProductID.");
+
+        } else {
+            searchResult = null;
+            searchResultProductText = "Please enter a product ID or keyword.";
         }
+
         updateView();
     }
 
