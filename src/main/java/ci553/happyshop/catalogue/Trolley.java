@@ -1,6 +1,7 @@
 package ci553.happyshop.catalogue;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Trolley {
 
@@ -69,11 +70,9 @@ public class Trolley {
             //Checks to see if the product is already in the trolley
             if (existingProduct.getProductId().equals(product.getProductId())) {
 
-                //Adds the new quantity to the existing one
                 int newQuantity = existingProduct.getOrderedQuantity()
                         + product.getOrderedQuantity();
 
-                //Updates the quantity with the new amount
                 existingProduct.setOrderedQuantity(newQuantity);
 
                 return;
@@ -90,8 +89,10 @@ public class Trolley {
                 product.getStockQuantity()
         );
 
-        //Adds that new product to the trolley
         products.add(productCopy);
+
+        //sorts the product IDs in the trolley to be in the correct order
+        Collections.sort(products);
     }
 
 
