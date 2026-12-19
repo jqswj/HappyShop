@@ -14,6 +14,7 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
 import javafx.stage.Stage;
+import javax.sound.sampled.*;
 
 /**
  * The CustomerView is separated into two sections by a line :
@@ -165,12 +166,14 @@ public class CustomerView  {
     private void buttonClicked(ActionEvent event) {
         Button btn = (Button)event.getSource();
         String action = btn.getText();
+
         if(action.equals("Add to Trolley")){
-            showTrolleyOrReceiptPage(vbTrolleyPage); //ensure trolleyPage shows if the last customer did not close their receiptPage
+            showTrolleyOrReceiptPage(vbTrolleyPage);
         }
         if(action.equals("OK & Close")){
             showTrolleyOrReceiptPage(vbTrolleyPage);
         }
+        playClickSound();
         cusController.doAction(action);
     }
 
@@ -197,5 +200,18 @@ public class CustomerView  {
     WindowBounds getWindowBounds() {
         return new WindowBounds(viewWindow.getX(), viewWindow.getY(),
                   viewWindow.getWidth(), viewWindow.getHeight());
+    }
+    private void playClickSound() {
+        try {
+            AudioInputStream audio = AudioSystem.getAudioInputStream(
+                    getClass().getResource("/sounds/click.wav"));
+
+            Clip clip = AudioSystem.getClip();
+            clip.open(audio);
+            clip.start();
+
+        } catch (Exception e) {
+            System.out.println("Could not play click sound.");
+        }
     }
 }
