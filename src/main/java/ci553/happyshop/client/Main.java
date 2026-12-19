@@ -14,6 +14,9 @@ import ci553.happyshop.storageAccess.DatabaseRW;
 import ci553.happyshop.storageAccess.DatabaseRWCreator;
 import javafx.application.Application;
 import javafx.stage.Stage;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 
 /**
  * The main JavaFX application class. This class can be executed directly
@@ -28,8 +31,23 @@ import javafx.stage.Stage;
  * @version 1.5
  * @author  Shine Shan University of Brighton
  */
-
 public class Main extends Application {
+
+    private Clip backgroundMusic;
+
+    private void playBackgroundMusic() {
+        try {
+            AudioInputStream audio = AudioSystem.getAudioInputStream(
+                    getClass().getResource("/sounds/background.wav"));
+
+            backgroundMusic = AudioSystem.getClip();
+            backgroundMusic.open(audio);
+            backgroundMusic.loop(Clip.LOOP_CONTINUOUSLY);
+
+        } catch (Exception e) {
+            System.out.println("Could not play background music.");
+        }
+    }
 
     // If your IDE shows 'public' as redundant (greyed out),
    // see the explanation in the Launcher class.
@@ -47,6 +65,9 @@ public class Main extends Application {
      */
     @Override
     public void start(Stage window) {
+
+        playBackgroundMusic();
+
         startCustomerClient();
         startPickerClient();
         startOrderDashboard();
