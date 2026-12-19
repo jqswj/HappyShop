@@ -95,7 +95,16 @@ public class Trolley {
         Collections.sort(products);
     }
 
+    public void removeProduct(String productId) {
 
+        for (int i = 0; i < products.size(); i++) {
+
+            if (products.get(i).getProductId().equals(productId)) {
+                products.remove(i);
+                return;
+            }
+        }
+    }
     public ArrayList<Product> getProducts() {
         return products;
     }

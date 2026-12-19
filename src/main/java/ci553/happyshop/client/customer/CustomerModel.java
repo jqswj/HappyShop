@@ -105,6 +105,23 @@ public class CustomerModel {
         updateView();
     }
 
+    void removeFromTrolley() {
+
+        if (searchResult != null) {
+
+            trolley.removeProduct(searchResult.getProductId());
+
+            trolleyContentsText = ProductListFormatter.buildString(trolley.getProducts());
+
+            searchResultProductText = "Product removed from trolley.";
+
+        } else {
+            searchResultProductText = "Please search for a product before removing it.";
+        }
+
+        updateView();
+    }
+
     public void checkOut()  {
         if(!trolley.getProducts().isEmpty()){
             // Group the products in the trolley by productId to optimize stock checking

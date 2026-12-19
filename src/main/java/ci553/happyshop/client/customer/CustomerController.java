@@ -20,6 +20,9 @@ public class CustomerController {
             case "OK & Close":
                 cusModel.closeReceipt();
                 break;
+            case "Bin":
+                cusModel.removeFromTrolley();
+                break;
         }
     }
 
