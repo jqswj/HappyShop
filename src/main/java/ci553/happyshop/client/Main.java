@@ -7,7 +7,6 @@ import ci553.happyshop.client.orderDashboard.OrderDashboard;
 import ci553.happyshop.client.picker.PickerController;
 import ci553.happyshop.client.picker.PickerModel;
 import ci553.happyshop.client.picker.PickerView;
-
 import ci553.happyshop.client.warehouse.*;
 import ci553.happyshop.orderManagement.OrderHub;
 import ci553.happyshop.storageAccess.DatabaseRW;
@@ -37,15 +36,18 @@ public class Main extends Application {
 
     private void playBackgroundMusic() {
         try {
+            //loads the background music file from the sounds folder
             AudioInputStream audio = AudioSystem.getAudioInputStream(
                     getClass().getResource("/sounds/background.wav"));
 
             backgroundMusic = AudioSystem.getClip();
             backgroundMusic.open(audio);
+
+            //loops the music to make it endless
             backgroundMusic.loop(Clip.LOOP_CONTINUOUSLY);
 
         } catch (Exception e) {
-            System.out.println("Could not play background music.");
+            System.out.println("Cannot play background music.");
         }
     }
 

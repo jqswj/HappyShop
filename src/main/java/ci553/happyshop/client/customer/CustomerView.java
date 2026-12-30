@@ -208,14 +208,14 @@ public class CustomerView  {
     private void playClickSound() {
         try {
             AudioInputStream audio = AudioSystem.getAudioInputStream(
-                    getClass().getResource("/sounds/click.wav"));
+                    getClass().getResource("/sounds/soundeffect.wav"));
 
             Clip clip = AudioSystem.getClip();
             clip.open(audio);
             clip.start();
 
         } catch (Exception e) {
-            System.out.println("Could not play click sound.");
+            System.out.println("Cannot play click sound.");
         }
     }
 }

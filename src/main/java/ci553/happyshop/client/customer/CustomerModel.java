@@ -49,6 +49,7 @@ public class CustomerModel {
     void search() {
         String query = cusView.tfSearch.getText().trim();
 
+        //searches the database for matching products
         if (!query.isEmpty()) {
             ArrayList<Product> results = databaseRW.searchProducts(query);
 
@@ -74,11 +75,13 @@ public class CustomerModel {
                     searchResult = null;
                     searchResultProductText = "This product is out of stock.";
                 }
+                //error message for if no product was found
             } else {
                 searchResult = null;
                 searchResultProductText = "No Product was found using " + query;
                 System.out.println("No Product was found using " + query);
             }
+            //error message for if nothing is typed in
         } else {
             searchResult = null;
             searchResultProductText = "Please type product ID or keyword.";
