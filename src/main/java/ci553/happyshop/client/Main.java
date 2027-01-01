@@ -26,11 +26,14 @@ import javax.sound.sampled.Clip;
  *
  * It also performs essential setup tasks, such as initializing the
  * order map in OrderHub and registering observers.
- *
- * @version 1.5
- * @author  Shine Shan University of Brighton
  */
 public class Main extends Application {
+
+    /**
+     * Plays the background music for the program.
+     * It loads the WAV audio file and continuously loops the music.
+     * Also, it displays an error message if the music cannot be played.
+     */
 
     private Clip backgroundMusic;
 

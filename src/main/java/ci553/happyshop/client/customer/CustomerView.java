@@ -205,6 +205,13 @@ public class CustomerView  {
         return new WindowBounds(viewWindow.getX(), viewWindow.getY(),
                   viewWindow.getWidth(), viewWindow.getHeight());
     }
+
+    /**
+     * It plays a sound effect when a customer clicks a button.
+     * Then loads the WAV audio file and plays it using the audio import.
+     * It also displays an error message if the sound cannot be played.
+     */
+
     private void playClickSound() {
         try {
             AudioInputStream audio = AudioSystem.getAudioInputStream(

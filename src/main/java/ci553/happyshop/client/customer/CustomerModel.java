@@ -14,8 +14,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-// This class includes TODO comments in addToTrolley() and checkout()
-// indicating possible extension ideas to explore.
 public class CustomerModel {
     public CustomerView cusView; //part of MVC
     private DatabaseRW databaseRW; //Interface type, not specific implementation
@@ -44,6 +42,12 @@ public class CustomerModel {
     public CustomerModel(DatabaseRW databaseRW){
         this.databaseRW = databaseRW;
     }
+
+    /**
+     * It searches for products using a product ID or a keyword.
+     * It then displays the matching product's details, including its price and stock quantity.
+     * Also, it displays messages if the search is empty or the product is out of stock.
+     */
 
     //SELECT productID, description, image, unitPrice,inStock quantity
     void search() {
@@ -95,7 +99,6 @@ public class CustomerModel {
         if(searchResult != null){
             // Add the selected product to the trolley.
             // Currently this simply appends the product to the end of the list.
-            // TODO: Improve the organisation of the trolley (see class Trolley).
             trolley.addProduct(searchResult);
             // Build a formatted string so the trolley contents can be displayed in the UI
             trolleyContentsText = ProductListFormatter.buildString(trolley.getProducts());
@@ -107,6 +110,12 @@ public class CustomerModel {
         receiptContentsText =""; // Clear receipt to switch back to trolleyPage (receipt shows only when not empty)
         updateView();
     }
+
+    /**
+     * It removes the currently selected product from the trolley
+     * It then updates the trolley and displays a message.
+     * If no product has been chosen, it displays a message asking the customer to search.
+     */
 
     void removeFromTrolley() {
 
@@ -161,12 +170,6 @@ public class CustomerModel {
                 }
                 searchResult =null;
 
-                //TODO
-                // Add the following logic here:
-                // 1. Remove products with insufficient stock from the trolley.
-                // 2. Trigger a message window to notify the customer about the insufficient stock, rather than directly changing displayLaSearchResult.
-                //You can use the provided RemoveProductNotifier class and its showRemovalMsg method for this purpose.
-                //remember close the message window where appropriate (using method closeNotifierWindow() of RemoveProductNotifier class)
                 searchResultProductText = "Checkout failed due to insufficient stock for the following products:\n" + errorMsg.toString();
                 System.out.println("stock is not enough");
             }
